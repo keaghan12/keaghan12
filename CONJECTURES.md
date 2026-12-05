@@ -17,11 +17,32 @@ Each sub-directory holds a self-contained search program with an independent ver
 | 6 | Longest black-square path, even n: (n^2-n+2)/2 | OEIS A075855 (2002) | holds for n = 10 (47 proved infeasible) | `black_path/` |
 | 7 | Spiral queen game recurrences a(n+4) = a(n) + 8n + 34 (resp. 38) | OEIS A395348/A395349 (Zaman, Nov 2026) | holds for the first 1500 terms | `spiral_queens/` |
 | 8 | Min distinct distances of n^2 non-attacking rooks: a(n^2) = A047800(n-1) - 1 | OEIS A319476 (Kagey 2018) | every square-lattice construction for n^2 <= 196 is no better than the conjecture | `rook_distances/` |
-| 9 | Toroidal kings, each attacking <= 4 others: a(n) ~ 3n^2/5 (proven ceiling 0.608956 n^2) | OEIS A101201 (Ionascu 2008) | model reproduces a(3..10); no torus up to 7x10 exceeds 3/5; targeted searches on larger periods in progress | `kings_half/` |
+| 9 | Toroidal kings, each attacking <= 4 others: a(n) ~ 3n^2/5 (proven ceiling 0.608956 n^2) | OEIS A101201 (Ionascu 2008) | **No counterexample**: exact optimum is 3/5 (or less) for every horizontal period q <= 11 | `kings_half/` |
 | 10 | Knight graph odd independence: (7/16)n^2 <= alpha_od <= (7/15)n^2 | arXiv:2510.01897 (via search snippets only) | 8x8 torus optimum is exactly 7/16; other small periods are far worse; no improvement found | `knight_odd_independence/` |
 
-Further torus optima for item 1 (CP-SAT): 9x9 -> 55/81 (optimal), 10x10 >= 67, 11x11 >= 82,
-12x12 >= 97; none beats 11/16, so the best lower bound found is r >= 11/16.
+### Exact densities by period (`cylinder/cyl.cpp`)
+
+`cylinder/cyl.cpp` computes, for a fixed horizontal period q and *any* vertical period, the
+exact optimal density of a doubly periodic pattern (maximum cycle mean of the row-transfer
+graph, with certified matching lower and upper bounds).
+
+| q | A362016 (cells with >= 3 marked king-neighbours) | A101201 (kings, each attacking <= 4) | A181018 (no three 1's in a line) |
+|---|---|---|---|
+| 3 | 2/3 | 5/9 | 4/9 |
+| 4 | 2/3 | - | 1/2 |
+| 5 | 17/25 | 3/5 | 12/25 |
+| 6 | 2/3 | 3/5 | 1/2 |
+| 7 | 52/77 | 25/42 | 10/21 |
+| 8 | **11/16** | 3/5 | 1/2 |
+| 9 | 92/135 | 16/27 | 38/81 |
+| 10 | 41/60 | 3/5 | - |
+| 11 | **53/77 = 0.68831** | 3/5 | - |
+
+So for A362016 the best lower bound found is r >= 53/77 (period 11), still above 11/16;
+for A101201 the conjectured 3/5 is exactly optimal for every horizontal period up to 11
+(no counterexample); for A181018 no period up to 9 beats density 1/2.
+The square-grid odd-independence ratio (arXiv:2510.01897, 3/8 <= ratio <= 5/13) was also
+checked: no horizontal period up to 9 exceeds 3/8 (certified upper bounds).
 
 ### 1. A362016 - refuted
 

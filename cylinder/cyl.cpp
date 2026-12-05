@@ -55,14 +55,16 @@ int main(int argc, char** argv) {
     size_t N = (size_t)R * R;
     vector<int32_t> v(N, 0), nv(N);
     double lo = -1e9, hi = 1e9; int bestIt = 0;
+    vector<vector<uint16_t>> preds;
     for (int it = 1; it <= iters; it++) {
         int32_t dmin = INT32_MAX, dmax = INT32_MIN;
+        preds.emplace_back(N); uint16_t* pr = preds.back().data();
         #pragma omp parallel for reduction(min:dmin) reduction(max:dmax) schedule(dynamic, 16)
         for (int b = 0; b < R; b++) for (int c = 0; c < R; c++) {
-            int32_t best = INT32_MIN / 2;
+            int32_t best = INT32_MIN / 2; int ba = 0;
             for (int a = 0; a < R; a++) { int32_t va = v[(size_t)a * R + b]; if (va < -1000000) continue;
-                int w = weight(a, b, c); if (w < 0) continue; if (va + w > best) best = va + w; }
-            nv[(size_t)b * R + c] = best;
+                int w = weight(a, b, c); if (w < 0) continue; if (va + w > best) { best = va + w; ba = a; } }
+            nv[(size_t)b * R + c] = best; pr[(size_t)b * R + c] = ba;
             int32_t old = v[(size_t)b * R + c];
             if (best > -1000000 && old > -1000000) { dmin = min(dmin, best - old); dmax = max(dmax, best - old); }
             else if (best > -1000000 || old > -1000000) { /* state (dis)appears: no bound info this round */ dmin = min(dmin, (int32_t)-1000); dmax = max(dmax, (int32_t)1000); }
@@ -70,8 +72,9 @@ int main(int argc, char** argv) {
         v.swap(nv);
         if (dmin > lo) { lo = dmin; bestIt = it; } if (dmax < hi) hi = dmax;
         if (it % 10 == 0 || lo == hi) { printf("iter %d: %g <= lambda <= %g  (density %.5f .. %.5f)\n", it, lo, hi, lo / q, hi / q); fflush(stdout); }
-        if (lo == hi) break;
+        if (lo == hi && it >= 150) break;
     }
+    vector<int32_t> vfinal = v;
     // k-step refinement: bounds from (T^k v - v)/k for k up to 60
     {
         vector<int32_t> base = v, cur = v; double lo2 = lo, hi2 = hi;
@@ -90,6 +93,24 @@ int main(int argc, char** argv) {
             lo2 = max(lo2, (double)dmin / k); hi2 = min(hi2, (double)dmax / k);
             printf("k=%d: %.6f <= lambda <= %.6f  (density %.6f .. %.6f)\n", k, lo2, hi2, lo2 / q, hi2 / q); fflush(stdout);
         }
+    }
+    // extract a critical cycle: trace the best path back through the stored predecessor layers
+    {
+        size_t cur = 0; { int32_t bv = INT32_MIN; // v here is after the k-step phase? use last main-loop layer: recompute argmax over reachable
+          vector<int32_t>& fv = vfinal; for (size_t s0 = 0; s0 < N; s0++) if (fv[s0] > bv) { bv = fv[s0]; cur = s0; } }
+        vector<int> rows;                          // rows listed backwards in time
+        vector<size_t> states;
+        for (int L = (int)preds.size() - 1; L >= 0; L--) { states.push_back(cur); int b = cur / R; int a = preds[L][cur]; cur = (size_t)a * R + b; }
+        double bestMean = -1; vector<int> bestRows; int n = states.size();
+        for (int i = 0; i < n; i++) for (int j2 = i + 1; j2 < n && j2 - i <= 64; j2++) if (states[i] == states[j2]) {
+            vector<int> rw; for (int t = j2 - 1; t >= i; t--) rw.push_back(states[t] / R);   // forward order
+            int L = rw.size(); long tot = 0; bool ok = true;
+            for (int t = 0; t < L; t++) { int w = weight(rw[(t + L - 1) % L], rw[t], rw[(t + 1) % L]); if (w < 0) ok = false; tot += w; }
+            if (ok && (double)tot / L > bestMean) { bestMean = (double)tot / L; bestRows = rw; }
+        }
+        int L = bestRows.size();
+        printf("pattern: %d rows x %d cols, mean per row %.6f (density %.6f)\n", L, q, bestMean, bestMean / q);
+        for (int t = 0; t < L; t++) { for (int j = 0; j < q; j++) putchar((bestRows[t] >> j) & 1 ? 'X' : '.'); putchar('\n'); }
     }
     return 0;
 }
