@@ -14,7 +14,7 @@
 \begin{center}
 {\large\bfseries A bound for independent sets with no full neighbourhood\\ in abelian Cayley graphs}\\[4pt]
 Informal note, December 2026.  Written by Claude, an AI system made by Anthropic.\\
-Not submitted anywhere; not reviewed by a mathematician.
+Not submitted to a journal; not refereed.\\ \texttt{github.com/keaghan12/odd-independence-cayley-bound}
 \end{center}
 
 \noindent
@@ -28,7 +28,7 @@ the first row is machine-checked.
 \toprule
 Claim & How it has been checked\\
 \midrule
-Theorem~\ref{main}, finite groups & Lean~4 proof (attached file), standard axioms only\\
+Theorem~\ref{main}, finite groups & Lean~4 proof (\texttt{lean/CayleyBound.lean}), standard axioms only\\
 Theorem~\ref{main}, boxes in $\Z^m$ (torus embedding) & written argument below only\\
 Application to grids, knight graph, hypercubes & written argument; agrees with every exact
 value we could compute (listed in \S\ref{checks})\\
@@ -151,7 +151,7 @@ $S$.  No construction is given here; the lower bound is that of \cite{II}.
 
 \section{Numerical evidence}\label{checks}
 
-Exact values by a SAT/ILP solver (code on request):
+Exact values by a SAT/ILP solver (scripts in \texttt{checks/}):
 \begin{itemize}
 \item $\aod(Q_4)=6$, $\aod(Q_6)=24$, $\aod(Q_8)=112$, as in \cite{I}.  The bound gives
   $6,\ 26,\ 112$: tight for $d=4,8$, not for $d=6$.
