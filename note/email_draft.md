@@ -41,4 +41,4 @@ Thanks for the papers,
 [YOUR NAME]
 [YOUR EMAIL]
 
-Attachments: note.pdf, CayleyBound.lean
+Attachments: Odd_independent_sets_in_abelian_Cayley_graphs.pdf, OddIndependence_CayleyBound.lean
