@@ -21,10 +21,11 @@ worth your time, so I'm sending it in case it has value to you:
 
 For even r that covers odd independent sets, and it seems to give:
 
-  - Knight graph: alpha_od = (7/16) n^2 + O(n)          (Problem 32 in Part II)
+  - Knight graph: alpha_od <= (7/16)(n+4)^2, which with your lower bound gives
+    (7/16) n^2 + O(n)                                   (cf. Problem 32 in Part II)
   - Grids: rho_od(Z^d) = 1/2 - 1/(4d) for all d >= 2    (3/8, 5/12, 7/16, ...)
   - Hypercubes: alpha_od(Q_d) <= (1 - 1/d) 2^(d-1) for even d, exact when d is a power
-    of two                                              (Problem 40 in Part I)
+    of two                                              (cf. Problem 40 in Part I)
 
 The proof is about half a page, and the finite case is checked in Lean. Both are attached.
 
