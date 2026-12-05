@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\aod}{\alpha_{\mathrm{od}}}
+\newcommand{\chiso}{\chi_{\mathrm{so}}}
+\title{Odd independence and strong odd colourings\\ of the bishop graph on a $p\times q$ board}
+\author{}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{center}\small
+\url{https://github.com/keaghan12/odd-independence-cayley-bound}
+\end{center}
+
+\noindent\textbf{Status.} This note answers Problem~31 of Caro, Petru\v{s}evski, \v{S}krekovski
+and Tuza, \emph{The odd independence number of graphs, II: Finite and infinite grids and
+chessboard graphs} (arXiv:2510.01897). It was produced with an AI assistant (Claude).
+The theorem is formalised in Lean~4 with Mathlib (file \texttt{BishopPQ.lean}; standard
+axioms only) and was checked by exhaustive computation on small boards. It has not been
+refereed by a human. We found no earlier solution, but cannot rule one out.
+
+\section{Statement}
+A set $S$ of vertices of a graph is \emph{odd independent} if it is independent and every
+vertex outside $S$ has either no neighbour or an odd number of neighbours in $S$;
+$\aod$ is the largest size of such a set. A \emph{strong odd colouring} is a partition of
+the vertices into odd independent sets, and $\chiso$ is the least number of classes.
+The bishop graph $B_{p,q}$ has the cells of the $p\times q$ board as vertices, two cells being
+adjacent when they lie on a common diagonal. The cited paper proves $\aod(B_{n,n})=2$ and
+$\chiso(B_{n,n})=\lceil n^2/2\rceil$ and asks for the $p\times q$ case.
+
+\begin{theorem}\label{main}
+Let $2\le p\le q$. Then
+\[
+\aod(B_{p,q}) \;=\; 2\left\lfloor\frac{q-1}{p+1}\right\rfloor+2,
+\qquad
+\chiso(B_{p,q}) \;=\; \left\lceil\frac{p\cdot\min(q,\,p+1)}{2}\right\rceil .
+\]
+\end{theorem}
+For $p=1$ the graph has no edges, so $\aod=q$ and $\chiso=1$. For $q=p$ the theorem is the
+result of the cited paper. Note that $\chiso$ does not depend on $q$ once $q\ge p+1$.
+
+\section{Proof}
+Rows are $1,\dots,p$ and columns $1,\dots,q$. Colour the cells black and white as usual;
+cells of different colours are never adjacent.
+
+\begin{lemma}\label{claw}
+A set of cells is odd independent in $B_{p,q}$ if and only if its members are pairwise at
+distance at least $3$. Consequently $\aod(B)=\alpha(B^2)$ and $\chiso(B)=\chi(B^2)$.
+\end{lemma}
+\begin{proof}
+If the members of $S$ are pairwise at distance $\ge3$, then $S$ is independent and every
+vertex has at most one neighbour in $S$. Conversely let $S$ be odd independent and suppose
+$x,y\in S$ have a common neighbour $v$. Then $v\notin S$ and $v$ has at least two, hence an
+odd number, hence at least three neighbours in $S$. The neighbours of $v$ lie on its two
+diagonals, each of which is a clique, so two of the three are adjacent, a contradiction.
+\end{proof}
+
+\begin{lemma}[Distance lemma]\label{dist}
+Let $x=(a,b)$ and $x'=(a',b')$ be distinct cells of the same colour, $d=b'-b\ge0$, $e=a'-a$.
+Then $\operatorname{dist}(x,x')\ge3$ if and only if
+\[ |e|<d \quad\text{and}\quad 2p+2-d\;\le\; a+a'\;\le\; d. \]
+In particular $\operatorname{dist}(x,x')\ge 3$ forces $d\ge p+1$; for $d=p+1$ the condition is
+$a+a'=p+1$; and for $d\ge 2p+2$ it always holds.
+\end{lemma}
+\begin{proof}
+A common neighbour lies on a diagonal of $x$ and a diagonal of $x'$. Two diagonals of the
+same direction are equal or disjoint, and two of opposite directions meet only in one of
+\[ P_1=\Bigl(\tfrac{a+a'+d}{2},\tfrac{b+b'+e}{2}\Bigr),\qquad
+   P_2=\Bigl(\tfrac{a+a'-d}{2},\tfrac{b+b'-e}{2}\Bigr), \]
+which are integer points since $d\equiv e \pmod 2$. Hence $\operatorname{dist}(x,x')\le2$ iff
+$x,x'$ share a diagonal (i.e.\ $|e|=d$) or $P_1$ or $P_2$ is on the board.
+
+If $|e|>d$, then $|e|\le p-1\le q-1$. The rows of $P_1,P_2$ lie between $a$ and $a'$. Their
+columns sum to $b+b'\in[2,2q]$, so they are not both $\le0$ nor both $\ge q+1$, and they
+differ by $|e|\le q-1$, so they are not one $\le 0$ and the other $\ge q+1$. So one of the
+points is on the board.
+
+If $|e|\le d$, the columns of $P_1,P_2$ lie between $b$ and $b'$. The rows sum to
+$a+a'\in[2,2p]$, so both points are off the board iff $\tfrac{a+a'+d}{2}\ge p+1$ and
+$\tfrac{a+a'-d}{2}\le0$, that is, iff $2p+2-d\le a+a'\le d$. (If $|e|=d$ then
+$a+a'\ge|e|+2>d$, so the inequality fails, as it should.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, $\aod$]
+\emph{Upper bound.} By Lemmas \ref{claw} and \ref{dist}, the members of an odd independent
+set lying in one colour class have columns that pairwise differ by at least $p+1$, so there
+are at most $\lfloor (q-1)/(p+1)\rfloor+1$ of them.
+
+\emph{Lower bound.} Fix $a\in\{1,2\}$ and take the cells in columns $1,\,p+2,\,2p+3,\dots$
+whose rows alternate $a,\ p+1-a,\ a,\dots$\,. Each step changes the row by $\pm(p+1-2a)$
+and the column by $p+1$, so all these cells have the same colour. Consecutive cells have
+$d=p+1$ and $a+a'=p+1$; all other pairs have $d\ge2p+2$. By Lemma~\ref{dist} they are pairwise
+at distance $\ge3$. Taking $a=1$ and $a=2$ gives one such set in each colour class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, $\chiso$]
+\emph{Lower bound.} By Lemma~\ref{dist}, the cells of one colour in the first
+$m=\min(q,p+1)$ columns are pairwise at distance $\le2$, so they need distinct colours, and
+the larger colour class there has $\lceil pm/2\rceil$ cells.
+
+\emph{Upper bound, $q=p$.} Give each cell of the larger colour class its own colour and reuse
+these colours injectively on the other class.
+
+\emph{Upper bound, $q\ge p+1$.} Cut the columns into blocks of width $p+1$, numbered
+$0,1,2,\dots$, and give the cell $(a,b)$ the label $(a^*,c)$ where $c=(b-1)\bmod(p+1)$ and
+$a^*=a$ in even blocks, $a^*=p+1-a$ in odd blocks. Two distinct cells with the same label
+have $d=k(p+1)$ with $k\ge1$. If $k$ is odd then $a+a'=p+1$, $|e|=|p+1-2a|\le p-1<d$ and
+$2p+2-d\le p+1\le d$; if $k$ is even then $e=0$ and $d\ge 2p+2$. In both cases
+Lemma~\ref{dist} gives distance $\ge3$, so each label class is odd independent. A cell with
+label $(a^*,c)$ satisfies $a+b\equiv a^*+c+1 \pmod 2$ in every block, so each label class
+lies in one colour class, and exactly $p(p+1)/2$ of the $p(p+1)$ labels belong to each
+colour. Merging the labels of the two colours in pairs (a union of two odd independent sets
+in different colour classes is odd independent) gives $p(p+1)/2$ colours.
+\end{proof}
+
+\section{Verification}
+\begin{itemize}\itemsep0pt
+\item \textbf{Lean.} \texttt{BishopPQ.lean} (Lean 4.35.0, Mathlib) proves, from the
+definitions, the existence of an odd independent set of size $2\lfloor(q-1)/(p+1)\rfloor+2$,
+that no odd independent set is larger, the existence of a strong odd colouring with
+$p(p+1)/2$ colours (resp.\ $\lceil p^2/2\rceil$ for $q=p$), and that no strong odd colouring
+uses fewer. Axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+\item \textbf{Computation.} $\aod$ computed directly from the definition for $p\le7$,
+$q\le20$; $\alpha(B^2)$ for $p\le10$, $q\le34$; $\chi(B^2)$ for $p\le6$, $q\le16$. All agree.
+\end{itemize}
+\end{document}

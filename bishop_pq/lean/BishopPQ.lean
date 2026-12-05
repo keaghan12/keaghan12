@@ -426,7 +426,7 @@ theorem chi_so (hp : 2 ≤ p) (hq : p + 1 ≤ q) :
 
 /-! ### The square board (Proposition 20 of the paper), for completeness -/
 
-lemma sq_parity {a b a' b' : ℕ} (hp : 0 < p) (hb : b < p) (hb' : b' < p) (hlt : a < a')
+lemma sq_parity {a b a' b' : ℕ} (hp : 0 < p) (hb : b < p) (_hb' : b' < p) (hlt : a < a')
     (hc : (a * p + b) / 2 = (a' * p + b') / 2) : (a + b) % 2 ≠ (a' + b') % 2 := by
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt hlt
   have e : a' * p = a * p + k * p + p := by rw [hk]; ring
