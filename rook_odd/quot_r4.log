@@ -1,0 +1,5 @@
+r=4 index 10 basis (5,0),(1,2): 1 cosets, density 1/10 = 0.10000  [paper 1/9 .. 3/19]
+   cosets: [(0, 0)]
+r=4 index 45 basis (5,0),(0,9): 5 cosets, density 1/9 = 0.11111  [paper 1/9 .. 3/19]
+   cosets: [(0, 0), (1, 2), (2, 6), (3, 7), (4, 8)]
+r=4: best density over all period lattices of index 5..48: 1/9 = 0.11111; paper [0.11111, 0.15789]

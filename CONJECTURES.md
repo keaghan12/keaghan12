@@ -118,3 +118,10 @@ the other.  So the conflict graph splits into four grid graphs according to
 (r mod 2, c mod 2), of sizes ceil(n/2) or floor(n/2) on each side, and a maximum
 independent set of an a x b grid graph has ceil(ab/2) vertices.  Summing the four
 pieces gives n^2/2 (n = 0 mod 4), n^2/2 + 2 (n = 2 mod 4) and (n^2+1)/2 (n odd).
+
+## Newer results (December 2026)
+
+| | Problem | Result | Kind | Where |
+|---|---|---|---|---|
+| E | Problem 31 of arXiv:2510.01897: bishop graph on a p x q board (2 <= p <= q) | alpha_od = 2*floor((q-1)/(p+1)) + 2 and chi_so = ceil(p*min(q,p+1)/2) | elementary proof + computer check | `bishop_pq/` |
+| F | r-Rook / r-Bishop odd density (Theorems 19, 21 there: between 1/(2r+1) and 3/(4r+3)) | r = 2: exactly 1/5 (lower bound is sharp); r = 3: exactly 1/5 (upper bound is sharp); r >= 4 open | exact LP certificate (r=2), explicit lattice (r=3) | `rook_odd/` |

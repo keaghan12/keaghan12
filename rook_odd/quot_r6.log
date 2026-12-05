@@ -1,0 +1,3 @@
+r=6 index 14 basis (7,0),(1,2): 1 cosets, density 1/14 = 0.07143  [paper 1/13 .. 1/9]
+   cosets: [(0, 0)]
+r=6: best density over all period lattices of index 7..48: 1/14 = 0.07143; paper [0.07692, 0.11111]

@@ -24,3 +24,10 @@ naive "every rook has at least r singly attacked cells on its cross" discharging
 false, so a hand proof for r = 2 needs something subtler).
 
 Open: the value for r >= 4.
+
+## r >= 4 (inconclusive)
+
+`quotient.py` searches unions of cosets of every period lattice of index <= 48
+(logs `quot_r4.log`, `quot_r5.log`, `quot_r6.log`). Nothing beats the paper's lower
+bound 1/(2r+1): r = 4 reaches 1/9; for r = 5, 6 the search range is too small even to
+reach the paper's own construction. So for r >= 4 the gap [1/(2r+1), 3/(4r+3)] stays open.
