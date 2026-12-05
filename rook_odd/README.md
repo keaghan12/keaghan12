@@ -6,7 +6,9 @@ in one move of length at most r.  arXiv:2510.01897, Theorem 19:
     1/(2r+1) <= rho_od(r-Rook) <= 3/(4r+3).
 
 Each component of the infinite r-Bishop graph is isomorphic to the r-Rook graph, so the same
-values hold for bishops.
+values are expected for bishops (as in the paper's Theorem 21); the passage between the two
+density normalisations (squares vs. 45-degree-rotated squares, two components) is routine
+because both bounds hold with an O(perimeter) error on any region, but it is not written out here.
 
 | r | paper's interval | result here | how |
 |---|---|---|---|
@@ -31,3 +33,19 @@ Open: the value for r >= 4.
 (logs `quot_r4.log`, `quot_r5.log`, `quot_r6.log`). Nothing beats the paper's lower
 bound 1/(2r+1): r = 4 reaches 1/9; for r = 5, 6 the search range is too small even to
 reach the paper's own construction. So for r >= 4 the gap [1/(2r+1), 3/(4r+3)] stays open.
+
+## Note on the upper bound 3/(4r+3) for the infinite graph
+
+The paper's Proposition 3 is stated for finite graphs. For the infinite r-Rook graph the same
+count works directly: a cell outside S has an odd number <= 4 of neighbours in S (the graph is
+K_{1,5}-free), hence <= 3; each
+cell of S at distance >= r from the boundary of an n x n box B has all its 4r neighbours in
+B \ S. So 4r(|S ∩ B| - O(rn)) <= 3(n^2 - |S ∩ B|), i.e. |S ∩ B| <= 3n^2/(4r+3) + O(n) for
+every box.
+
+## Review
+
+An independent AI referee (own code: literal-definition check of the r = 3 lattice, its own
+enumeration of the 5328 legal 5x5 windows and re-verification of the certificate with exact
+fractions, and an exact search over all period lattices of index <= 64 for r = 2) found both
+results correct. Not refereed by a human; not in Lean.

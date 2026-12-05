@@ -6,7 +6,7 @@ G (on (h-1) x w patterns), a denominator den and a claimed bound b.  The checker
 ALL 0/1 fillings of the window, discards those that visibly break the rule of the problem
 (such a filling can never appear as a window of a legal configuration), and for the others
 checks
-      den*score(P) + h*w*( F[left] - F[right] + G[top] - G[bottom] )  <=  den*h*w*b ,
+      den*score(P) + norm*( F[left] - F[right] + G[top] - G[bottom] )  <=  den*norm*b   (norm = h*w),
 where score(P) = number of 1-cells of P (for 'marking': the number of interior cells that are
 unmarked and have >= 3 marked king-neighbours, and h*w is replaced by (h-2)*(w-2)), left/right = P without its last/first column,
 top/bottom = P without its last/first row.  Summing over every position of the window in an
@@ -14,6 +14,7 @@ N x N board the F and G terms telescope down to O(N) boundary terms, so every le
 configuration has at most b*N^2 + O(N) ones: the limiting density is at most b."""
 import sys, json
 c = json.load(open(sys.argv[1])); h, w, den = c["h"], c["w"], c["den"]; prob = c["problem"]; norm = c.get("norm", h * w)
+assert den > 0 and (prob == "marking" or norm == h * w), "bad den/norm"
 bn, bd = c["bound"]; F = {int(a): b for a, b in c["F"].items()}; G = {int(a): b for a, b in c["G"].items()}
 def cell(p, r, q): return (p >> (r * w + q)) & 1 if 0 <= r < h and 0 <= q < w else 0
 def inside(r, q): return 0 <= r < h and 0 <= q < w
