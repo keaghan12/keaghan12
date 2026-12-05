@@ -11,7 +11,10 @@ as practice. That led me to your two papers:
   - "The odd independence number of graphs, II: Finite and infinite grids and chessboard
     graphs"
 
-Along the way Claude came up with something that might be useful to you:
+I know AI-generated mathematics has a poor reputation, and I should be upfront that I don't
+understand the content below myself. I've since moved to a simpler problem to learn Lean
+properly. But Claude produced something on your open problems that looked like it might be
+worth your time, so I'm sending it in case it has value to you:
 
   In a Cayley graph of a finite abelian group with r >= 3 generators, an independent set
   that contains no full neighbourhood has at most (r-1)/(2r) of the vertices.
@@ -23,15 +26,15 @@ For even r that covers odd independent sets, and it seems to give:
   - Hypercubes: alpha_od(Q_d) <= (1 - 1/d) 2^(d-1) for even d, exact when d is a power
     of two                                              (Problem 40 in Part I)
 
-The proof is about half a page and the finite case checks in Lean. Both are attached.
+The proof is about half a page, and the finite case is checked in Lean. Both are attached.
 
-Two caveats. The maths is the AI's, not mine, and I can't check it beyond "Lean accepts it".
-And some nearby results already exist: the 3/8 bound for the plane and the refutation of
-Conjecture 28 were done by others recently (github.com/the-omega-institute/trureturing).
-As far as I could tell the items above are not there, but I may have missed something.
+One more caveat: some nearby results already exist. The 3/8 bound for the plane and the
+refutation of Conjecture 28 were done by others recently
+(github.com/the-omega-institute/trureturing). As far as Claude could tell the items above
+are not there, but something may have been missed.
 
-I'm not planning to publish this. If it's correct and useful, it's yours to use. If it's
-wrong or already known, I'd love to hear that too.
+I'm not planning to do anything with this myself. If it's correct and useful, it's yours.
+If it's wrong or already known, no reply needed, though I'd be glad to hear either way.
 
 Thanks for the papers,
 
