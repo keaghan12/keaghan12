@@ -13,7 +13,7 @@ Each sub-directory holds a self-contained search program with an independent ver
 | 2 | Max squares with no two exactly two steps apart (rook-wise): n^2/2, (n^2+1)/2, n^2/2+2 by n mod 4 | OEIS A348484 | **Proved true** (short argument below) | - |
 | 3 | Largest "aggressor" army: a(n) - A250000(n) <= 2 for all n | OEIS A308632 (Kamenetsky 2019) | No counterexample for n = 12..20 (annealing reaches +2 only at n = 15) | `peaceable/` |
 | 4 | Rooks that can all escape: equality in a(3k) >= 2k(3k+1), a(3k+1) >= 6k^2+6k+1, a(3k+2) >= (2k+1)(3k+4) | OEIS A335445 (Howroyd, Nov 2026) | model reproduces n <= 12; searches for n >= 17 see below | `rook_escape/` |
-| 5 | Longest induced cycle in the n x n king graph: (n^2-5)/2 for n = 1 mod 4, n^2/2 - 3 for n = 2 mod 4 | OEIS A357501 / Beluhov 2023 | model reproduces n <= 10; CP-SAT too slow at n = 18, open | `king_snake/` |
+| 5 | Longest induced cycle in the n x n king graph: (n^2-5)/2 for n = 1 mod 4, n^2/2 - 3 for n = 2 mod 4 | OEIS A357501 / Beluhov 2023 | model reproduces n <= 10; at n = 18 no 90-degree-symmetric cycle of length >= 160 exists (proved infeasible); general and 180-degree searches timed out, so still open | `king_snake/` |
 | 6 | Longest black-square path, even n: (n^2-n+2)/2 | OEIS A075855 (2002) | holds for n = 10 (47 proved infeasible) | `black_path/` |
 | 7 | Spiral queen game recurrences a(n+4) = a(n) + 8n + 34 (resp. 38) | OEIS A395348/A395349 (Zaman, Nov 2026) | holds for the first 1500 terms | `spiral_queens/` |
 | 8 | Min distinct distances of n^2 non-attacking rooks: a(n^2) = A047800(n-1) - 1 | OEIS A319476 (Kagey 2018) | every square-lattice construction for n^2 <= 196 is no better than the conjecture | `rook_distances/` |
