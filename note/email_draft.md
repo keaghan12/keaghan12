@@ -6,9 +6,10 @@ Hi all,
 I've been reading your two odd independence papers (arXiv:2509.20763 and 2510.01897) and
 really enjoyed them, so thank you for writing them and for leaving such nice open problems.
 
-Some background: I'm not a mathematician. I'm a young professional teaching myself how Lean
-proofs work, and I've been using Claude (Anthropic's AI) to explore chess-related problems
-as practice. Along the way it came up with something that might be useful to you:
+Some background: I'm not a mathematician. The recent Riemann Hypothesis news got me
+curious about how Lean proofs actually work, so I've been teaching myself, using Claude
+(Anthropic's AI) to explore chess-related problems as practice. Along the way it came up
+with something that might be useful to you:
 
   In a Cayley graph of a finite abelian group with r >= 3 generators, an independent set
   that contains no full neighbourhood has at most (r-1)/(2r) of the vertices.
