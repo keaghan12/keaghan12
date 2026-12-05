@@ -1,11 +1,11 @@
-To: Riste Škrekovski; Yair Caro; Mirko Petruševski; Zsolt Tuza
+To: Riste.Skrekovski@fmf.uni-lj.si; yacaro@kvgeva.org.il; mirko.petrushevski@mf.edu.mk; tuza.zsolt@renyi.hu
 Subject: Possible answers to a few open problems from your odd independence papers
 
 Hi all,
 
-The recent Riemann Hypothesis news got me curious about how Lean proofs actually work. I'm
-not a mathematician, so I've been teaching myself, using Claude (Anthropic's AI) to explore
-chess-related problems as practice. That led me to your two papers:
+The recent Riemann Hypothesis news got me curious about how Lean proofs actually work, so
+I've been teaching myself, using Claude (Anthropic's AI) to explore chess-related problems
+as practice. That led me to your two papers:
 
   - "The odd independence number of graphs, I: Foundations and classical classes"
   - "The odd independence number of graphs, II: Finite and infinite grids and chessboard
