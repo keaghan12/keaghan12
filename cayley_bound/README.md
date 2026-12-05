@@ -25,6 +25,17 @@ where all c_j > 0, c_0 = r-1 and c_1 >= (r-1)/r iff r >= 3.  QED
 `stress.py` computes the exact maximum by CP-SAT on ~60 random Cayley graphs of Z_a x Z_b
 plus knight and grid tori: never above the bound, several times equal to it.
 
+**Independent referee pass (5 Dec 2026).**  A separate reviewer re-derived every step, found
+no error, and solved 198 further abelian instances exactly (0 violations, 29 tight).  Points
+it raised, now reflected in `note/note.tex`:
+* for a box [1,n]^m in Z^m, embed it in the torus of side n + 2 rho (rho = largest coordinate
+  of a generator): this gives the exact bound |S| <= (r-1)/(2r) (n + 2 rho)^m, e.g.
+  alpha_od(knight, n x n) <= (7/16)(n+4)^2 and 3(n+2)^2/8 for the grid; the lower-order term
+  cannot be dropped (knight n = 5: alpha_od = 11 > 10.94);
+* "abelian" (or: connection set closed under conjugation) is needed - the bound fails for the
+  Petersen graph (4 > 3), the dodecahedron (8 > 6) and Cay(S_4, {(12),(13),(14)}) (9 > 8);
+* tori need k >= 3 (grid) and k >= 5 (knight) so that the r generators are distinct.
+
 ## Consequences (problems from arXiv:2509.20763 and arXiv:2510.01897)
 
 | Graph | r | Known before | Now |

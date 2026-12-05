@@ -55,9 +55,10 @@ Let $\Gamma$ be a finite abelian group, $X=-X\subseteq\Gamma\setminus\{0\}$ with
 and $G=\mathrm{Cay}(\Gamma,X)$.  If $S$ is an independent set of $G$ and no vertex $v$ has
 $N(v)\subseteq S$, then
 \[ |S|\le\frac{r-1}{2r}\,|\Gamma| . \]
-If instead $\Gamma=\Z^m$ and $S\subseteq[1,n]^m$ is independent with $N(v)\not\subseteq S$
-for every $v\in[1,n]^m$ all of whose neighbours lie in $[1,n]^m$, then
-$|S|\le\frac{r-1}{2r}n^m+O(n^{m-1})$, the implied constant depending only on $X$.
+If instead $\Gamma=\Z^m$, $\rho=\max_{x\in X}\|x\|_\infty$, and $S\subseteq[1,n]^m$ is
+independent with $N(v)\not\subseteq S$ for every $v\in\Z^m$, then
+\[ |S|\le\frac{r-1}{2r}\,(n+2\rho)^m=\frac{r-1}{2r}\,n^m+O(n^{m-1}). \]
+(Here $X$ consists of $r$ distinct elements and need not generate $\Gamma$.)
 \end{theorem}
 
 If $r$ is even, an odd independent set contains no full neighbourhood, since $r$ is neither
@@ -68,8 +69,10 @@ $0$ nor odd.  Hence:
 \item $\rod(\Z^d)=\frac12-\frac1{4d}$ for every $d\ge2$.  In particular $\rod(\Z^2)=\frac38$,
   $\rod(\Z^3)=\frac5{12}$, and $\rod(\Z^d)\to\frac12$.
 \item Any independent set in the $n\times n$ grid with no vertex having all four neighbours
-  in the set has at most $\frac38n^2+O(n)$ vertices.
-\item The knight graph of the $n\times n$ board has $\aod=\frac7{16}n^2+O(n)$.
+  in the set has at most $\frac38(n+2)^2$ vertices.
+\item The knight graph of the $n\times n$ board has $\aod\le\frac7{16}(n+4)^2$; with the
+  lower bound of \cite{II}, $\aod=\frac7{16}n^2+O(n)$.  The additive term cannot be dropped:
+  $\aod=11>\frac7{16}\cdot25$ for $n=5$.
 \item For even $d\ge4$, with $q$ the largest power of two not exceeding $d$,
   \[\Bigl(1-\frac1q\Bigr)2^{d-1}\le\aod(Q_d)\le\Bigl(1-\frac1d\Bigr)2^{d-1}.\]
   So $\aod(Q_d)=(1-\frac1d)2^{d-1}$ when $d$ is a power of two, and $\aod(Q_d)/2^d\to\frac12$.
@@ -130,20 +133,25 @@ which proves \eqref{goal}.
 \end{proof}
 
 \begin{proof}[Boxes in $\Z^m$]
-Let $\rho=\max_{x\in X}\|x\|_\infty$, $A=[1,n]^m$ and $A_i=[1+i\rho,\,n-i\rho]^m$.
-For $v\in A_1\setminus S$ all neighbours of $v$ lie in $A$, so $j(v)$ is defined as before
-and $j(v)\le r-1$; let $N_j$ count the $j$-vertices in $A_1$.  The proof of
-Lemma~\ref{tail} for an $(r-1)$-vertex $v\in A_2$ only involves vertices within distance
-$2\rho$ of $v$, and its tail lies in $A_1$; hence the number of $(r-1)$-vertices in $A_2$ is
-at most $rN_0+N_1$, and $N_{r-1}\le rN_0+N_1+|A_1\setminus A_2|$.  Every vertex of
-$S\cap A_2$ has $r$ neighbours, all in $A_1\setminus S$, so
-$r|S\cap A_2|\le\sum_jjN_j$; and $\sum_jN_j\le|A|-|S\cap A_1|$.  Since
-$|A\setminus A_2|=O(n^{m-1})$, the computation above goes through with an additive error
-$O(n^{m-1})$.
+Let $N=n+2\rho$ and reduce modulo $N$: this embeds $[1,n]^m$ in the torus $\Z_N^m$.  The
+elements of $X$ stay distinct and non-zero modulo $N$ since $N>2\rho$.  Two points of the box
+differ by less than $n$ in every coordinate, so they are adjacent in the torus only if they
+are adjacent in $\Z^m$; thus $S$ stays independent.  If all $r$ torus-neighbours of a vertex
+$v$ were in $S$, then, as each of them is within $\rho$ of the box, $v$ would be represented
+by a point $v'\in\Z^m$ within $\rho$ of the box all of whose $\Z^m$-neighbours lie in $S$
+(a point of the torus within distance $\rho$ of the image of the box in each coordinate lifts
+uniquely to such a $v'$, because $N=n+2\rho$), contradicting the hypothesis.  The finite case
+gives $|S|\le\frac{r-1}{2r}N^m$.
 \end{proof}
 
 \begin{remark}
-Only translation invariance of adjacency is used.  Equality in the finite case forces
+Commutativity is used twice: $u+f\sim v+f$ in Lemma~\ref{tail} and, through it, in
+Lemma~\ref{mult}.  The proof works verbatim for a Cayley graph of any group whose connection
+set is closed under conjugation, but the statement is false for vertex-transitive cubic
+graphs in general: the Petersen graph has such a set of size $4>\frac13\cdot10$, the
+dodecahedron one of size $8>\frac13\cdot20$, and
+$\mathrm{Cay}(S_4,\{(12),(13),(14)\})$ one of size $9>8$.  If $e=-e$ in
+Lemma~\ref{tail}, then $u-e=v\notin S$ and $u$ is a $0$-vertex.  Equality in the finite case forces
 $N_j=0$ for $2\le j\le r-2$ and, when $r>3$, $N_1=0$: every vertex outside $S$ is an
 $(r-1)$-vertex or a $0$-vertex, and each $0$-vertex is the tail of all its neighbours.
 \end{remark}
@@ -163,8 +171,10 @@ has density $\frac1{2d}$, half of it on even points.  Together with Theorem~\ref
 ($r=2d\ge4$) this gives Corollary~\ref{cor}(1); part (2) is Theorem~\ref{main} for $m=2$.
 
 \paragraph{Knight graph.}
-The upper bound is Theorem~\ref{main} with $m=2$, $r=8$; the lower bound is
-\cite[Proposition 24]{II}.
+The upper bound is Theorem~\ref{main} with $m=2$, $r=8$, $\rho=2$: an odd independent set of
+the board graph contains no full $\Z^2$-neighbourhood, because a square with all eight
+knight-neighbours on the board sees $0$ or an odd number of them in $S$.  The lower bound is
+\cite[Proposition 24]{II}; on the $8\times8$ torus the maximum is exactly $28=\frac7{16}\cdot64$.
 
 \paragraph{Hypercubes.}
 Let $d$ be even, $q=2^k\le d<2^{k+1}$, and identify the first $q$ coordinates with the
@@ -175,7 +185,8 @@ Flipping one of the first $q$ coordinates adds its label to $\sigma$, and each e
 $\Z_2^k$ is the label of exactly one coordinate; flipping one of the last $d-q$ coordinates
 does not change $\sigma$.  So a vertex of odd weight has $1+(d-q)[\sigma(x)=0]$ neighbours in
 $T$, an odd number, hence an odd number $d-1$ or $q-1$ of neighbours in $S$; a vertex of $T$
-has no neighbour in $S$.  So $S$ is odd independent and $|S|=2^{d-1}(1-\frac1q)$.  The upper
+has no neighbour in $S$.  (The coordinate labelled $0$ does not affect $\sigma$, so exactly
+half of the $x$ with $\sigma(x)=0$ have even weight, also when $d=q$.)  So $S$ is odd independent and $|S|=2^{d-1}(1-\frac1q)$.  The upper
 bound in Corollary~\ref{cor}(4) is Theorem~\ref{main} with $\Gamma=\Z_2^d$, $r=d$.
 
 \section{Computational checks}
