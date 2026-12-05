@@ -7,12 +7,13 @@ ALL 0/1 fillings of the window, discards those that visibly break the rule of th
 (such a filling can never appear as a window of a legal configuration), and for the others
 checks
       den*score(P) + h*w*( F[left] - F[right] + G[top] - G[bottom] )  <=  den*h*w*b ,
-where score(P) = number of 1-cells of P, left/right = P without its last/first column,
+where score(P) = number of 1-cells of P (for 'marking': the number of interior cells that are
+unmarked and have >= 3 marked king-neighbours, and h*w is replaced by (h-2)*(w-2)), left/right = P without its last/first column,
 top/bottom = P without its last/first row.  Summing over every position of the window in an
 N x N board the F and G terms telescope down to O(N) boundary terms, so every legal
 configuration has at most b*N^2 + O(N) ones: the limiting density is at most b."""
 import sys, json
-c = json.load(open(sys.argv[1])); h, w, den = c["h"], c["w"], c["den"]; prob = c["problem"]
+c = json.load(open(sys.argv[1])); h, w, den = c["h"], c["w"], c["den"]; prob = c["problem"]; norm = c.get("norm", h * w)
 bn, bd = c["bound"]; F = {int(a): b for a, b in c["F"].items()}; G = {int(a): b for a, b in c["G"].items()}
 def cell(p, r, q): return (p >> (r * w + q)) & 1 if 0 <= r < h and 0 <= q < w else 0
 def inside(r, q): return 0 <= r < h and 0 <= q < w
@@ -31,7 +32,12 @@ def legal(p):
                 elif all(inside(r + a, q + b) for a, b in R4):
                     if sum(cell(p, r + a, q + b) for a, b in R4) not in c["allowed"]: return False
         return True
+    if prob == "marking": return True
     raise SystemExit("unknown problem")
+def score(p):
+    if prob != "marking": return bin(p).count("1")
+    return sum(1 for r in range(1, h - 1) for q in range(1, w - 1)
+               if not cell(p, r, q) and sum(cell(p, r + a, q + b) for a, b in K8) >= 3)
 nvalid = tight = 0; rm = (1 << w) - 1
 for p in range(1 << (h * w)):
     if not legal(p): continue
@@ -40,7 +46,7 @@ for p in range(1 << (h * w)):
         row = (p >> (r * w)) & rm
         left |= (row & (rm >> 1)) << (r * (w - 1)); right |= (row >> 1) << (r * (w - 1))
     top = p & ((1 << ((h - 1) * w)) - 1); bot = p >> w
-    val = den * bin(p).count("1") + h * w * (F.get(left, 0) - F.get(right, 0) + G.get(top, 0) - G.get(bot, 0))
-    assert val * bd <= den * h * w * bn, ("VIOLATION", p)
-    tight += val * bd == den * h * w * bn
+    val = den * score(p) + norm * (F.get(left, 0) - F.get(right, 0) + G.get(top, 0) - G.get(bot, 0))
+    assert val * bd <= den * norm * bn, ("VIOLATION", p)
+    tight += val * bd == den * norm * bn
 print(f"{prob} {c.get('k', c.get('allowed'))} window {h}x{w}: {nvalid} legal fillings, {tight} tight; density <= {bn}/{bd} VERIFIED")

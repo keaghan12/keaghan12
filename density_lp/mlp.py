@@ -32,27 +32,57 @@ def indep_patterns(h, w, torus_w=False):
         ok = (last[:, None] & rows[None, :]) == 0
         i, j = np.nonzero(ok); P = P[i] | (rows[j] << (r * w))
     return P
-def certify(P, cnt, h, w, out, meta, denoms=(1, 2, 4, 8, 12, 24, 60, 120, 720, 5040, 10**4, 10**5, 10**6, 10**8)):
+def certify(P, cnt, h, w, out, meta, norm=None, denoms=(1, 2, 4, 8, 12, 24, 60, 120, 720, 5040, 10**4, 10**5, 10**6, 10**8)):
     """solve, round dual potentials to rationals, compute the exact bound they prove, save."""
     import json
     from fractions import Fraction
     from math import lcm
-    val, res, keysl, idx = solve(P, cnt / (h * w), h, w, method="highs-ds")
+    norm = norm or h * w
+    val, res, keysl, idx = solve(P, cnt / norm, h, w, method="highs-ds")
     y = res.eqlin.marginals; best = None
     for D in denoms:
         yr = [Fraction(float(v)).limit_denominator(D) for v in y[:-1]]
-        L = h * w
+        L = norm
         for f in yr: L = lcm(L, f.denominator)
         yi = np.array([int(f * L) for f in yr], dtype=object)
-        tot = cnt.astype(object) * (L // (h * w))
+        tot = cnt.astype(object) * (L // norm)
         for (ia, ib, off) in idx: tot = tot + yi[ia + off] - yi[ib + off]
         bound = Fraction(int(max(tot)), L)
         if best is None or bound < best[0]: best = (bound, L, yi)
         if abs(float(bound) - val) < 1e-12: break
     bound, L, yi = best
-    cert = dict(meta); cert.update({"h": h, "w": w, "den": L, "bound": [bound.numerator, bound.denominator],
+    cert = dict(meta); cert.update({"h": h, "w": w, "norm": norm, "den": L, "bound": [bound.numerator, bound.denominator],
         "F": {str(int(key)): int(yi[i + idx[0][2]]) for i, key in enumerate(keysl[0]) if yi[i + idx[0][2]] != 0},
         "G": {str(int(key)): int(yi[i + idx[1][2]]) for i, key in enumerate(keysl[1]) if yi[i + idx[1][2]] != 0}})
     json.dump(cert, open(out, "w"), separators=(",", ":"))
     print(f"LP value {val:.9f}; certificate proves <= {bound} (den {L}); wrote {out}", flush=True)
+    return cert
+def certify_l1(P, cnt, h, w, out, meta, target, norm=None, denoms=(1, 2, 3, 4, 6, 8, 12, 24, 48, 60, 120, 240, 720, 5040, 10**4, 10**5, 10**6)):
+    """Like certify, but solves the dual directly with the bound fixed at the rational `target`
+    and minimal L1 norm of the potentials (gives a sparse vertex with small denominators)."""
+    import json
+    from fractions import Fraction
+    from math import lcm
+    norm = norm or h * w
+    A, keysl, idx = build(P, h, w); m = A.shape[0] - 1; At = A[:m].T.tocsr()      # patterns x potentials
+    ub = float(target) - cnt / norm
+    res = linprog(np.ones(2 * m), A_ub=sp.hstack([At, -At]).tocsr(), b_ub=ub, bounds=(0, None), method="highs-ds")
+    if res.status != 0: print("dual infeasible at target", target, res.message); return None
+    y = res.x[:m] - res.x[m:]; best = None
+    for D in denoms:
+        yr = [Fraction(float(v)).limit_denominator(D) for v in y]
+        L = norm
+        for f in yr: L = lcm(L, f.denominator)
+        yi = np.array([int(f * L) for f in yr], dtype=object)
+        tot = cnt.astype(object) * (L // norm)
+        for (ia, ib, off) in idx: tot = tot + yi[ia + off] - yi[ib + off]
+        bound = Fraction(int(max(tot)), L)
+        if best is None or bound < best[0]: best = (bound, L, yi)
+        if bound <= target: break
+    bound, L, yi = best
+    cert = dict(meta); cert.update({"h": h, "w": w, "norm": norm, "den": L, "bound": [bound.numerator, bound.denominator],
+        "F": {str(int(key)): int(yi[i + idx[0][2]]) for i, key in enumerate(keysl[0]) if yi[i + idx[0][2]] != 0},
+        "G": {str(int(key)): int(yi[i + idx[1][2]]) for i, key in enumerate(keysl[1]) if yi[i + idx[1][2]] != 0}})
+    json.dump(cert, open(out, "w"), separators=(",", ":"))
+    print(f"certificate proves <= {bound} (den {L}, {len(cert['F'])}+{len(cert['G'])} nonzero potentials); wrote {out}", flush=True)
     return cert
