@@ -33,6 +33,16 @@ def legal(p):
                     if sum(cell(p, r + a, q + b) for a, b in R4) not in c["allowed"]: return False
         return True
     if prob == "marking": return True
+    if prob == "rook":             # r-Rook graph: independent; an empty cell whose whole cross
+        r = c["r"]                 # of radius r is visible has 0, 1 or 3 cells of S on it
+        arms = [(a * k, b * k) for (a, b) in R4 for k in range(1, r + 1)]
+        for y in range(h):
+            for q in range(w):
+                if cell(p, y, q):
+                    if any(cell(p, y, q + k) or cell(p, y + k, q) for k in range(1, r + 1)): return False
+                elif all(inside(y + a, q + b) for a, b in arms):
+                    if sum(cell(p, y + a, q + b) for a, b in arms) not in (0, 1, 3): return False
+        return True
     raise SystemExit("unknown problem")
 def score(p):
     if prob != "marking": return bin(p).count("1")
@@ -49,4 +59,4 @@ for p in range(1 << (h * w)):
     val = den * score(p) + norm * (F.get(left, 0) - F.get(right, 0) + G.get(top, 0) - G.get(bot, 0))
     assert val * bd <= den * norm * bn, ("VIOLATION", p)
     tight += val * bd == den * norm * bn
-print(f"{prob} {c.get('k', c.get('allowed'))} window {h}x{w}: {nvalid} legal fillings, {tight} tight; density <= {bn}/{bd} VERIFIED")
+print(f"{prob} {c.get('k', c.get('allowed', c.get('r')))} window {h}x{w}: {nvalid} legal fillings, {tight} tight; density <= {bn}/{bd} VERIFIED")
