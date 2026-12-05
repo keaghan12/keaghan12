@@ -1,0 +1,46 @@
+"""Independent exact checker for window certificates (pure Python integers; shares no code
+with the LP side).   usage: check.py cert.json
+
+A certificate holds a window size h x w, integer tables F (on h x (w-1) patterns) and
+G (on (h-1) x w patterns), a denominator den and a claimed bound b.  The checker enumerates
+ALL 0/1 fillings of the window, discards those that visibly break the rule of the problem
+(such a filling can never appear as a window of a legal configuration), and for the others
+checks
+      den*score(P) + h*w*( F[left] - F[right] + G[top] - G[bottom] )  <=  den*h*w*b ,
+where score(P) = number of 1-cells of P, left/right = P without its last/first column,
+top/bottom = P without its last/first row.  Summing over every position of the window in an
+N x N board the F and G terms telescope down to O(N) boundary terms, so every legal
+configuration has at most b*N^2 + O(N) ones: the limiting density is at most b."""
+import sys, json
+c = json.load(open(sys.argv[1])); h, w, den = c["h"], c["w"], c["den"]; prob = c["problem"]
+bn, bd = c["bound"]; F = {int(a): b for a, b in c["F"].items()}; G = {int(a): b for a, b in c["G"].items()}
+def cell(p, r, q): return (p >> (r * w + q)) & 1 if 0 <= r < h and 0 <= q < w else 0
+def inside(r, q): return 0 <= r < h and 0 <= q < w
+K8 = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]; R4 = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+def legal(p):
+    if prob == "kings":            # every king attacks at most k others
+        for r in range(h):
+            for q in range(w):
+                if cell(p, r, q) and sum(cell(p, r + a, q + b) for a, b in K8) > c["k"]: return False
+        return True
+    if prob == "grid":             # independent in the square grid; an empty cell whose 4
+        for r in range(h):         # neighbours are all visible has an allowed number of them in S
+            for q in range(w):
+                if cell(p, r, q):
+                    if cell(p, r, q + 1) or cell(p, r + 1, q): return False
+                elif all(inside(r + a, q + b) for a, b in R4):
+                    if sum(cell(p, r + a, q + b) for a, b in R4) not in c["allowed"]: return False
+        return True
+    raise SystemExit("unknown problem")
+nvalid = tight = 0; rm = (1 << w) - 1
+for p in range(1 << (h * w)):
+    if not legal(p): continue
+    nvalid += 1; left = right = 0
+    for r in range(h):
+        row = (p >> (r * w)) & rm
+        left |= (row & (rm >> 1)) << (r * (w - 1)); right |= (row >> 1) << (r * (w - 1))
+    top = p & ((1 << ((h - 1) * w)) - 1); bot = p >> w
+    val = den * bin(p).count("1") + h * w * (F.get(left, 0) - F.get(right, 0) + G.get(top, 0) - G.get(bot, 0))
+    assert val * bd <= den * h * w * bn, ("VIOLATION", p)
+    tight += val * bd == den * h * w * bn
+print(f"{prob} {c.get('k', c.get('allowed'))} window {h}x{w}: {nvalid} legal fillings, {tight} tight; density <= {bn}/{bd} VERIFIED")

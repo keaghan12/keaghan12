@@ -1,0 +1,12 @@
+LP value 0.6
+max denominator 60 common den huge exact bound 187/300 0.6233333333333333
+max denominator 120 common den huge exact bound 151/248 0.6088709677419355
+max denominator 240 common den huge exact bound 29/48 0.6041666666666666
+max denominator 360 common den huge exact bound 217/360 0.6027777777777777
+max denominator 720 common den huge exact bound 433/720 0.6013888888888889
+max denominator 1440 common den huge exact bound 123623/205920 0.6003447940947941
+max denominator 5040 common den huge exact bound 28480239/47459465 0.600096081993339
+max denominator 10000 common den huge exact bound 403909094707/673127070000 0.6000488060998647
+max denominator 100000 common den huge exact bound 10473989363399/17456547304248 0.6000034932938992
+max denominator 1000000 common den huge exact bound 138455278386476969/230758526969000000 0.6000007029212706
+Killed
