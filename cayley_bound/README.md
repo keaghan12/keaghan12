@@ -57,7 +57,9 @@ d <= 8, the exact optimum by CP-SAT (6, 24, 112, as in the paper).
 Knight lower bound: the paper's construction, or the 8 x 8 torus pattern found by
 `knight_odd_independence/torus.py` (28 of 64 cells).
 
-Prior work: see `odd_grid_highdim/README.md`.  The hypercube lower-bound idea also appears
-in the open pre-registration the-omega-institute/trureturing#38163 (2 Dec 2026), which has
-the weaker upper bound (r-1)/(2r-1).  I found no source for the (r-1)/(2r) bound, the knight
-density 7/16, or the exact hypercube values.
+Prior work (full search 5 Dec 2026, details in `odd_grid_highdim/README.md`): the hypercube
+lower bound and the limit 1/2 for both grids and hypercubes are already in
+the-omega-institute/trureturing (merged 2 Dec 2026), with upper bound (r-1)/(2r-1).
+Not found anywhere: the (r-1)/(2r) bound, the knight density 7/16, the exact grid values
+for d >= 3, the hypercube upper bound (1 - 1/d) 2^(d-1) and hence exactness for d = 2^k.
+OEIS A362016 still carries only the 2023 comments; nobody has linked it to 9/13.

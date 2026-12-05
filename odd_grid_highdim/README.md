@@ -81,13 +81,14 @@ which gives (2).  QED
 * d = 3: `density_lp/grid3d.py 3 3 3` (a linear program over 3 x 3 x 3 windows) returns
   0.416667 = 5/12.
 
-### Prior work found (5 Dec 2026)
+### Prior work (full search, 5 Dec 2026)
 
-* Problem 29 (d = 2, statement (*)) was settled and formalised in Lean in Oct 2026 in the
-  public repository the-omega-institute/trureturing (issue #13750), by the same kind of
-  3 x 3 window inequality.  So the d = 2 case of (*) is **not new**; it was found here
-  independently.
-* The same repository has an open, unproved pre-registration (issue #38163, 2 Dec 2026)
-  aiming to show the limit in Conjecture 28 is 1/2, with upper bound (2d-1)/(4d-1).
-* I found no source for the exact value (2d-1)/(4d) for d >= 3, for the explicit
-  construction above, or for the short proof of (*) in all dimensions.
+* d = 2 upper bound (Problem 29): proved and Lean-formalised in the-omega-institute/trureturing
+  (issue #13750, PR #14271, 7 Oct 2026).  **Not new.**
+* Conjecture 28 was already refuted there (issue #38163, PR #38186, merged 2 Dec 2026):
+  1/2 - 1/(2q) <= rho_od(Z^d) <= (2d-1)/(4d-1), q = largest power of two <= 2d, so the limit
+  is 1/2.  **The refutation itself is not new**; that file says the exact finite-dimensional
+  values "remain outside this settlement".
+* Not found anywhere: the upper bound (2d-1)/(4d), hence the exact value for every d >= 2
+  (e.g. rho_od(Z^3) = 5/12; previously 3/8 <= . <= 5/11), and the construction above reaching
+  it in every dimension (theirs reaches it only when d is a power of two).

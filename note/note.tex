@@ -22,9 +22,8 @@ An odd independent set of a graph is an independent set $S$ such that every vert
 $S$ has either no neighbour or an odd number of neighbours in $S$.  We show that in a Cayley
 graph of an abelian group with $r\ge 3$ generators, an independent set containing no full
 neighbourhood has density at most $\frac12-\frac1{2r}$.  As consequences we determine the odd
-independence density of the grid $\Z^d$ for all $d\ge 2$, namely $\frac12-\frac1{4d}$, which
-disproves a conjecture of Caro, Petru\v{s}evski, \v{S}krekovski and Tuza that these densities
-tend to $1/3$; we show that the odd independence number of the $n\times n$ knight graph is
+independence density of the grid $\Z^d$ for all $d\ge 2$, namely $\frac12-\frac1{4d}$ (Caro, Petru\v{s}evski, \v{S}krekovski and Tuza had conjectured that
+these densities tend to $1/3$, which was recently refuted); we show that the odd independence number of the $n\times n$ knight graph is
 $\frac7{16}n^2+O(n)$; and we show $\aod(Q_d)\le(1-\frac1d)2^{d-1}$ for even $d$, with equality
 when $d$ is a power of two, so that $\aod(Q_d)/2^d\to\frac12$.
 \end{abstract}
@@ -83,12 +82,24 @@ For $d=1$ the formula in (1) fails ($\rod(\Z)=\frac13$); this is the case $r=2$ 
 Theorem~\ref{main}.
 
 \paragraph{Related work.}
-Part (2), and with it $\rod(\Z^2)\le\frac38$, was obtained and formalised in Lean in October
-2026 in the public repository \cite{omega} by a computer-found local inequality on $3\times3$
-windows; we found the planar case independently by the same linear-programming method before
-noticing the general argument below.  The same repository contains an unproved plan (December
-2026) to show that the limit in \cite[Conjecture 28]{II} is $\frac12$, with the upper bound
-$\frac{r-1}{2r-1}$.  TO BE COMPLETED after a full literature search.
+Several of these questions were attacked in the public Lean repository \cite{omega} shortly
+before this note, and we want to be precise about what is new.
+\begin{itemize}
+\item Corollary~\ref{cor}(2), with the same bound $\frac38(n+2)^2$, was proved and formalised
+  there in October 2026 by a computer-found inequality on $3\times3$ windows.
+\item \cite[Conjecture 28]{II} was refuted there on 2 December 2026: it is shown that
+  $\frac12-\frac1{2q}\le\rod(\Z^d)\le\frac{2d-1}{4d-1}$ with $q$ the largest power of two not
+  exceeding $2d$, so the limit is $\frac12$.  The hypercube lower bound of
+  Corollary~\ref{cor}(4) is also proved there, by the same Hamming-syndrome construction as
+  in Section 3.
+\item New here, to our knowledge: Theorem~\ref{main}; the exact value
+  $\rod(\Z^d)=\frac12-\frac1{4d}$ for all $d\ge2$ (previously exact only for $d=2$; for $d=3$
+  the known bounds were $\frac38$ and $\frac5{11}$) and the explicit construction attaining it
+  in every dimension; the knight graph asymptotics; and the hypercube upper bound, hence the
+  exact value of $\aod(Q_d)$ for $d$ a power of two.
+\end{itemize}
+The general bound $\frac{r-1}{2r-1}$ of \cite{I} is tight for $r$-regular (even bipartite)
+graphs, so some hypothesis such as commutativity is necessary in Theorem~\ref{main}.
 
 \section{Proof of Theorem \ref{main}}
 
