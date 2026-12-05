@@ -34,11 +34,12 @@ plus knight and grid tori: never above the bound, several times equal to it.
 | Hypercube Q_d, d even (Problem 40, Cor. 27) | d | alpha_od <= (1 - 1/(2d-1)) 2^(d-1); exact only for d = 4, 6, 8; "is the limit 1/2?" | (1 - 1/q) 2^(d-1) <= **alpha_od(Q_d) <= (1 - 1/d) 2^(d-1)**, q = largest power of 2 <= d.  Equality when d is a power of 2 (6, 112, 30720, ...); limit of alpha_od/2^d is 1/2: **yes** |
 | Tori C_k x C_k, knight tori, ... | 4, 8 | sup <= rho_od(Z^2) | alpha_od(C_k x C_k) <= 3k^2/8 exactly |
 
-Hypercube lower bound (`hypercube.py`): q = 2^m, C = { y in Z_2^q : XOR of the indices
-i in {0..q-1} with y_i = 1 is 0 }.  Every y has exactly one neighbour in C when y has
-odd weight restricted suitably - precisely, with T = { x of even weight whose first q
-coordinates lie in C }, every odd-weight vertex has an odd number (1 + (d-q)[prefix in C])
-of neighbours in T, so S = (even-weight vertices) \ T is odd independent with
+Hypercube lower bound (`hypercube.py`): q = 2^m, C = { y in Z_2^q : the XOR of the indices
+i in {0..q-1} with y_i = 1 is 0 }.  Flipping coordinate i changes that XOR by i, so every
+vertex of Q_q has exactly one neighbour in C.  Let T = { x in Q_d of even weight whose first
+q coordinates lie in C }.  An odd-weight vertex has 1 + (d-q)[its prefix is in C] neighbours
+in T, an odd number, hence d minus that - again odd - neighbours in
+S = (even-weight vertices) \ T; vertices of T have none.  So S is odd independent and
 |S| = (1/2 - 1/(2q)) 2^d.  The script verifies the construction for the given d and, for
 d <= 8, the exact optimum by CP-SAT (6, 24, 112, as in the paper).
 
