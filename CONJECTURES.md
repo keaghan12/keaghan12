@@ -68,6 +68,23 @@ Tiling the plane with it gives `a(n) >= (11/16) n^2 - O(n)`, hence
 `r >= 11/16 = 0.6875 > 2/3`.  Even the simpler 5 x 5 torus pattern
 `X.X.X / ..... / X.XX. / X.... / ..X..` (17/25 = 0.68) already beats 2n^2/3 on an actual
 board: plainly tiled over 49 x 49 it has 1601 good cells > 2*49^2/3 = 1600.67.
+A slightly denser pattern exists with horizontal period 11: the 7 x 11 block
+
+```
+X..X.....X.
+X....XX.X..
+..XX....X..
+X....X....X
+..X..X.XX..
+..X.X.....X
+.X....X.X.X
+```
+
+repeated downwards with each successive block shifted 5 columns to the right (a twisted
+torus; it unrolls to an ordinary 77 x 11 torus) has 583 good cells out of 847, i.e. density
+53/77 = 0.68831 (`king_marking/twisted.py 7 11 53`, recounted independently).  The exact
+solver certifies 53/77 as the optimum for horizontal period 11, so `r >= 53/77`.
+
 `king_marking/finite.py exact 9` reproduces the OEIS terms a(1..9), so the model is the
 intended one.
 
