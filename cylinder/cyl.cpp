@@ -4,6 +4,7 @@
 //      min_s (Tv - v)(s)  <=  lambda  <=  max_s (Tv - v)(s).
 // modes:
 //   K : OEIS A101201  - kings, each attacking at most 4 others; weight = #kings in row
+//   T : OEIS A181018 - no three 1's in a line (row/column/diagonal), cyclic in the row direction
 //   G : square grid, odd independent sets (arXiv:2510.01897: 3/8 <= ratio <= 5/13)
 //   M : OEIS A362016  - weight = #unmarked cells with >= 3 marked king-neighbours
 // usage: cyl MODE q [iters]       prints bounds on (cells per row), i.e. density*q,
@@ -17,11 +18,17 @@
 using namespace std;
 int q; char mode; uint64_t F, M8, ADD;
 vector<uint64_t> W;           // nibble-packed cyclic window sums of a row mask
-vector<uint64_t> SP, G;          // row mask spread to nibble bit 3
+vector<uint64_t> SP, G; vector<int> ROL, ROR, H3;          // row mask spread to nibble bit 3
 static inline int weight(int a, int b, int c) {   // -1 = forbidden
     uint64_t S = W[a] + W[b] + W[c];
     if (mode == 'K') {       // nibble = self + neighbours; need <= 5 on cells of b
         if (((S + ADD) & M8) & SP[b]) return -1;
+        return __builtin_popcount(b);
+    } else if (mode == 'T') { // A181018: no three 1's adjacent in a row, column or diagonal
+        if (H3[b]) return -1;
+        if (a & b & c) return -1;
+        if (ROL[a] & b & ROR[c]) return -1;
+        if (ROR[a] & b & ROL[c]) return -1;
         return __builtin_popcount(b);
     } else if (mode == 'G') { // grid odd independence: S cells have 0 S-nbrs; others 0,1 or 3
         uint64_t n = G[b] + (SP[a] >> 3) + (SP[c] >> 3);          // 4-neighbour counts
@@ -37,7 +44,9 @@ int main(int argc, char** argv) {
     mode = argv[1][0]; q = atoi(argv[2]); int iters = argc > 3 ? atoi(argv[3]) : 300;
     int R = 1 << q; F = 0; M8 = 0; ADD = 0;
     for (int j = 0; j < q; j++) { M8 |= 8ULL << (4 * j); ADD |= (uint64_t)(mode == 'K' ? 2 : 5) << (4 * j); }
-    W.resize(R); SP.resize(R); G.resize(R);
+    W.resize(R); SP.resize(R); G.resize(R); ROL.resize(R); ROR.resize(R); H3.resize(R);
+    for (int m = 0; m < R; m++) { ROL[m] = ((m << 1) | (m >> (q - 1))) & (R - 1); ROR[m] = ((m >> 1) | (m << (q - 1))) & (R - 1); }
+    for (int m = 0; m < R; m++) H3[m] = (m & ROL[m] & ROR[m]) != 0;
     for (int m = 0; m < R; m++) { uint64_t w = 0, s = 0;
         for (int j = 0; j < q; j++) { int k = ((m >> j) & 1) + ((m >> ((j + 1) % q)) & 1) + ((m >> ((j + q - 1) % q)) & 1);
             if (q == 1) k = (m & 1) * 3; if (q == 2) k = (m & 1) + (m >> 1 & 1) + ((m >> (j ^ 1)) & 1);
