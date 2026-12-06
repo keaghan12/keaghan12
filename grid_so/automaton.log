@@ -1,0 +1,8 @@
+n=8: reachable sets periodic from m0=8 with period 7 (max 365 states); 4-colourable m <= 14: [1, 2, 3, 5, 7, 14]; agrees with rule: True; periodic extension agrees with rule: True
+n=9: reachable sets periodic from m0=12 with period 16 (max 1094 states); 4-colourable m <= 27: [1, 2, 4, 10, 16]; agrees with rule: True; periodic extension agrees with rule: True
+n=10: reachable sets periodic from m0=10 with period 9 (max 3281 states); 4-colourable m <= 18: [1, 2, 6, 9, 18]; agrees with rule: True; periodic extension agrees with rule: True
+n=11: reachable sets periodic from m0=14 with period 20 (max 9842 states); 4-colourable m <= 33: [1, 2, 12, 20]; agrees with rule: True; periodic extension agrees with rule: True
+n=12: reachable sets periodic from m0=12 with period 11 (max 29525 states); 4-colourable m <= 22: [1, 2, 3, 4, 7, 11, 22]; agrees with rule: True; periodic extension agrees with rule: True
+n=13: reachable sets periodic from m0=16 with period 24 (max 88574 states); 4-colourable m <= 39: [1, 2, 14, 24]; agrees with rule: True; periodic extension agrees with rule: True
+n=14: reachable sets periodic from m0=14 with period 13 (max 265721 states); 4-colourable m <= 26: [1, 2, 8, 13, 26]; agrees with rule: True; periodic extension agrees with rule: True
+n=15: reachable sets periodic from m0=22 with period 28 (max 797162 states); 4-colourable m <= 49: [1, 2, 4, 6, 16, 28]; agrees with rule: True; periodic extension agrees with rule: True
