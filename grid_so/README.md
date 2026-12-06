@@ -11,7 +11,7 @@ and the question is which.
 **Rule.** Call (n, m) *good* if, for (k, l) = (n, m) or (m, n):
 k - 1 divides l, and (k is even or l/(k-1) is even).
 
-**Theorem (computer-assisted).** Let 2 <= n <= 14 and m >= 2 be arbitrary. Then
+**Theorem (computer-assisted).** Let 2 <= n <= 16 and m >= 2 be arbitrary. Then
 
     f(n, m) = 3  if {n, m} = {3, 4},
     f(n, m) = 4  if (n, m) is good and {n, m} != {3, 4},
@@ -21,8 +21,8 @@ k - 1 divides l, and (k is even or l/(k-1) is even).
 
 Consequences (all within the proved range):
 
-* f(k, k) = 5 for every k with 3 <= k <= 14, even or odd: the authors' belief is confirmed
-  for even k <= 14.
+* f(k, k) = 5 for every k with 3 <= k <= 16, even or odd: the authors' belief is confirmed
+  for even k <= 16.
 * The paper's sufficient condition (iv) is not the whole story: there is a second family,
   **n odd and m an even multiple of n - 1**, e.g. f(3, 8) = f(5, 8) = f(5, 16) = f(7, 12) =
   f(9, 16) = f(11, 20) = f(13, 24) = 4. (The blocks are n x (n-1) with n odd; one block alone
@@ -50,12 +50,12 @@ the definition; for N = 20 it agrees with the rule in all 190 cases.
 
 ## What is not proved
 
-The conjecture for n, m >= 15, i.e. a proof for all sizes at once. `billiard.py` records one
+The conjecture for n, m >= 17, i.e. a proof for all sizes at once. `billiard.py` records one
 natural necessary condition (a parity count along billiard paths, generalising the paper's
 diagonal argument for odd squares); it is far from sufficient.
 
 ## Status
 
-Computer proof for n <= 14 and all m; reviewed by an independent AI referee with its own
+Computer proof for n <= 16 and all m; reviewed by an independent AI referee with its own
 code; not refereed by a human; not in Lean. No earlier determination was found (search of
 December 2026).
