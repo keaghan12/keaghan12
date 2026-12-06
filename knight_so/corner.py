@@ -11,7 +11,6 @@ def corner(m_, k, tl=120, sides=2):
     for v in V: m.AddExactlyOne(x[v, c] for c in range(k))
     for (a, b) in V:
         onboard = [(a + da, b + db) for da, db in MOVES if a + da >= 0 and (sides == 1 or b + db >= 0)]
-        N = [u for u in onboard if u in x or (u, 0) in x]
         N = [u for u in onboard if 0 <= u[0] < m_ and 0 <= u[1] < m_]
         for c in range(k):
             for u in N: m.AddBoolOr([x[(a, b), c].Not(), x[u, c].Not()])

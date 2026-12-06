@@ -4,9 +4,11 @@ State after j columns: the contents of the last 4 columns.  When column j+1 is a
 checked against columns j, j-1, and the odd condition is checked for the cells of column j-1 (whose
 neighbours lie in columns j-3..j+1, all known).  The answer for q columns is read off after appending two
 empty virtual columns (whose own cells are not checked).
-Proof of the formula for all q: the vector v_q of best values per state satisfies v_{q+1} = v_q (x) M.  If
-v_{q0+c} = v_{q0} + L as whole vectors (same support, every entry shifted by L), then v_{q+c} = v_q + L for
-all q >= q0, hence alpha(q+c) = alpha(q) + L for all q >= q0.   usage: dp.py p [qmax]"""
+Proof for all q: v_{q+1} = v_q (x) M in max-plus algebra.  `certificate` finds (q0, c, L) and verifies
+(U) support(v_{q0+c}) within support(v_{q0}) and v_{q0+c} <= v_{q0} + L entrywise;
+(D) with D = states where (U) is an equality and x = v_{q0} restricted to D: (x (x) M^c) >= x + L on D;
+(B) for t < c the best completed value from x (x) M^t equals alpha(q0 + t).
+These give alpha(q0 + t + m c) = alpha(q0 + t) + m L for all m >= 0 (see README).   usage: dp.py p [qmax]"""
 import sys
 def run(p, Q):
     full = range(1 << p)
