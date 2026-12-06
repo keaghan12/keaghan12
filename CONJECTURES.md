@@ -125,3 +125,6 @@ pieces gives n^2/2 (n = 0 mod 4), n^2/2 + 2 (n = 2 mod 4) and (n^2+1)/2 (n odd).
 |---|---|---|---|---|
 | E | Problem 31 of arXiv:2510.01897: bishop graph on a p x q board (2 <= p <= q) | alpha_od = 2*floor((q-1)/(p+1)) + 2 and chi_so = ceil(p*min(q,p+1)/2) | elementary proof + computer check | `bishop_pq/` |
 | F | r-Rook / r-Bishop odd density (Theorems 19, 21 there: between 1/(2r+1) and 3/(4r+3)) | r = 2: exactly 1/5 (lower bound is sharp); r = 3: exactly 1/5 (upper bound is sharp); r >= 4 open | exact LP certificate (r=2), explicit lattice (r=3) | `rook_odd/` |
+| G | Section 3.1 of arXiv:2510.01897: chi_so of grids P_n x P_m (4 or 5?) | exact rule (4 iff (k-1) divides l with k even or l/(k-1) even, for some ordering); proved for min(n, m) <= 16 and all sizes of the other side; confirms the authors' belief f(k,k) = 5 for even k <= 16; conjectured in general | computer proof (automaton) | `grid_so/` |
+| H | Problem 32 there: knight graph, chi_so | infinite board: exactly 4; boards containing 10x10 need >= 4; finite boards irregular | SAT with checked DRUP proof + explicit 4 x 8 pattern | `knight_so/` |
+| I | Problem 32 there: knight graph, alpha_od on p x q boards, p <= 5 | exact for all q (eventually periodic increments; densities 1/3, 4/19, 13/42, 7/20) | computer proof (max-plus recursion) | `knight_thin/` |
