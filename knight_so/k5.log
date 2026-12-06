@@ -1,3 +1,4 @@
 board 10 10 5 -> False
 board 11 11 5 -> False
 board 12 12 5 -> None
+board 13 13 5 -> None

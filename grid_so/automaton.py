@@ -5,7 +5,7 @@ to the left is consistent; adding column j+1 checks the cells of column j.  Colo
 first appearance (the conditions are invariant under permuting colours), so the state space is finite and the
 set R_m of reachable states after m columns satisfies R_{m+1} = F(R_m).  Once R_{m0+c} = R_{m0}, the sequence
 is periodic from m0 on, so the answer (is some state of R_m closable?) is periodic too: a rigorous
-determination for every m.   usage: automaton.py n [n2 ...]"""
+determination for every m.   usage: automaton.py n [n2 ...]   |   automaton.py three n [n2 ...]"""
 import sys, itertools
 def canon(prev, cur):
     mp = {}; out = []
@@ -65,6 +65,11 @@ def rule(n, m):
     f = lambda k, l: l % (k - 1) == 0 and (k % 2 == 0 or (l // (k - 1)) % 2 == 0)
     return f(n, m) or f(m, n)
 if __name__ == "__main__":
+    if sys.argv[1] == "three":            # which m admit a strong odd 3-colouring, for the given n
+        for n in map(int, sys.argv[2:]):
+            ans, m0, c, sz = analyse(n, K=3)
+            print(f"3 colours, n={n}: reachable sets periodic from m0={m0} with period {c}; colourable m: {[m for m, a in enumerate(ans, 1) if a]}")
+        sys.exit()
     for n in map(int, sys.argv[1:]):
         ans, m0, c, sz = analyse(n)
         good = [m for m, a in enumerate(ans, 1) if a]

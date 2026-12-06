@@ -24,13 +24,17 @@ Consequences (all within the proved range):
 * f(k, k) = 5 for every k with 3 <= k <= 16, even or odd: the authors' belief is confirmed
   for even k <= 16.
 * The paper's sufficient condition (iv) is not the whole story: there is a second family,
-  **n odd and m an even multiple of n - 1**, e.g. f(3, 8) = f(5, 8) = f(5, 16) = f(7, 12) =
-  f(9, 16) = f(11, 20) = f(13, 24) = 4. (The blocks are n x (n-1) with n odd; one block alone
-  is not 4-colourable, two glued together are, the second being the mirror image of the
-  first with the colours swapped in pairs.)
-* f(2, m) = 4 for all m >= 2; f(3, m) = 4 exactly when 4 divides m and m >= 8.
+  **n odd and m an even multiple of n - 1** (value 4, except 3 x 4 where it is 3), e.g.
+  f(3, 8) = f(5, 8) = f(5, 16) = f(7, 12) = f(9, 16) = f(11, 20) = f(13, 24) = 4; none of these
+  is covered by (iv). For odd n >= 5 a single n x (n-1) block is not 4-colourable, but
+  n x 2(n-1) has a colouring whose right half is the mirror image of the left half with the
+  colours swapped in pairs (checked for n = 3, 5, 7, 9, 11).
+* f(2, m) = 4 for all m >= 2. f(3, m) = 4 exactly when m = 2 or (4 divides m and m >= 8);
+  f(3, 4) = 3; otherwise f(3, m) = 5.
 * Three colours suffice only for {3, 4} (and for paths); so f(n, m) >= 4 for all n, m >= 2
-  other than {3, 4}, which extends part (iii) of Theorem 15 to n in {2, 3}.
+  other than {3, 4}, which extends part (iii) of Theorem 15 to n in {2, 3}. (For n, m >= 4
+  this is the paper's (iii); for n = 2, 3 it is `automaton.py three 2 3`, logged in
+  `automaton3.log`: no state is reachable for m >= 2 when n = 2 and for m >= 5 when n = 3.)
 
 ## How it is proved (`automaton.py`)
 
@@ -43,10 +47,15 @@ the check of its last column with no column to the right. As soon as R_{m0+c} = 
 sequence R_m is periodic from m0 on, hence so is the answer: finitely many values decide all m.
 The program finds m0 and c for each n (c = n - 1 for even n and 2(n - 1) for odd n), prints the
 colourable m, and compares them, including the periodic continuation, with the rule.
+Why a finite comparison suffices: for m >= n + 2 the rule is periodic in m with period
+2(n - 1), every period c found divides 2(n - 1), and the comparison window consists of at
+least 2(n - 1) consecutive values of m >= m0 + c.
 Output: `automaton.log`.
 
 Independent cross-check: `grid4.py N` decides every n, m <= N by SAT (CaDiCaL) straight from
-the definition; for N = 20 it agrees with the rule in all 190 cases.
+the definition; for N = 20 it agrees with the rule in all 190 cases
+(and the referee's own SAT encoding agrees for all n, m <= 24, 276 cases, plus a sample of
+long thin grids and a few cases with n >= 17, which also follow the conjecture).
 
 ## What is not proved
 
